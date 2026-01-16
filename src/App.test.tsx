@@ -2,8 +2,15 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+// Mock the Example component to avoid antd Jest compatibility issues
+jest.mock('./Example', () => {
+  return function MockExample() {
+    return <div>Example Component</div>;
+  };
+});
+
+test('renders app with example component', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  const exampleElement = screen.getByText(/Example Component/i);
+  expect(exampleElement).toBeInTheDocument();
 });
