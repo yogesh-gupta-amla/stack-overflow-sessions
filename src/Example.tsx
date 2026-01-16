@@ -2,13 +2,20 @@ import React from 'react';
 import { Button, Card } from 'antd';
 import { HomeOutlined, UserOutlined } from '@ant-design/icons';
 import { Provider } from 'react-redux';
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore, createSlice } from '@reduxjs/toolkit';
 import moment from 'moment';
+
+// Simple counter slice as a demonstration
+const counterSlice = createSlice({
+  name: 'counter',
+  initialState: { value: 0 },
+  reducers: {},
+});
 
 // Simple Redux store
 const store = configureStore({
   reducer: {
-    // Add your reducers here
+    counter: counterSlice.reducer,
   },
 });
 
